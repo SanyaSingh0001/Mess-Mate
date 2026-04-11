@@ -9,7 +9,7 @@ const IssueSchema = new mongoose.Schema({
     studentName:String,
     category:{
         type:String,
-        enum:["Food", "Hygiene", "Staff", "Other"]
+        enum:["Food", "Hygiene", "Staff", "Infrastructure", "Other"]
     },
     //THese filds only matters when category is food
     foodDetails:{

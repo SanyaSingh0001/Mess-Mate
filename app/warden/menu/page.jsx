@@ -3,184 +3,134 @@
 import { useEffect, useState } from "react"
 import toast from "react-hot-toast"
 
-const days = ["Monday","Tuesday","Wednesday",
-              "Thursday","Friday","Saturday","Sunday"]
+const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 const meals = ["Breakfast", "Lunch", "Dinner"]
 
 export default function WardenMenuPage() {
-  const [menuData, setMenuData] = useState([])
-  const [selectedDay, setSelectedDay] = useState("Monday")
-  const [selectedMeal, setSelectedMeal] = useState("Breakfast")
-  const [itemsInput, setItemsInput] = useState("")
-  const [loading, setLoading] = useState(false)
+    const [menuData, setMenuData] = useState([])
+    const [selectedDay, setSelectedDay] = useState("Monday")
+    const [selectedMeal, setSelectedMeal] = useState("Breakfast")
+    const [newItem, setNewItem] = useState("")
+    const [loading, setLoading] = useState(false)
 
-  const fetchMenu = async () => {
-    const res = await fetch("/api/menu")
-    const data = await res.json()
-    setMenuData(data.menu || [])
-  }
-
-  useEffect(() => { fetchMenu() }, [])
-
-  // Find menu for currently selected day+meal
-  const currentMenu = menuData.find(
-    m => m.day === selectedDay && m.mealTime === selectedMeal
-  )
-
-  const handleSave = async () => {
-    if (!itemsInput.trim()) {
-      toast.error("Please enter menu items")
-      return
+    const fetchMenu = async () => {
+        const res = await fetch("/api/menu")
+        const data = await res.json()
+        setMenuData(data.menu || [])
     }
 
-    setLoading(true)
+    useEffect(() => { fetchMenu() }, [])
 
-    // Split by comma to get array of items
-    // "Poha, Chai, Banana" → ["Poha", "Chai", "Banana"]
-    const items = itemsInput.split(",")
-                            .map(i => i.trim())
-                            .filter(i => i !== "")
+    const currentMenu = menuData.find(m => m.day === selectedDay && m.mealTime === selectedMeal)
 
-    const res = await fetch("/api/menu", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        day: selectedDay,
-        mealTime: selectedMeal,
-        items
-      })
-    })
-
-    if (res.ok) {
-      toast.success("Menu saved!")
-      setItemsInput("")
-      fetchMenu()
-    } else {
-      toast.error("Failed to save")
+    const handleAddItem = async () => {
+        if (!newItem.trim()) return toast.error("Enter item name")
+        setLoading(true)
+        const res = await fetch("/api/menu", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ day: selectedDay, mealTime: selectedMeal, itemName: newItem })
+        })
+        if (res.ok) {
+            toast.success("Added!")
+            setNewItem("")
+            fetchMenu()
+        }
+        setLoading(false)
     }
 
-    setLoading(false)
-  }
-
-  const handleDelete = async () => {
-    const res = await fetch("/api/menu", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        day: selectedDay,
-        mealTime: selectedMeal
-      })
-    })
-
-    if (res.ok) {
-      toast.success("Menu deleted!")
-      fetchMenu()
-    } else {
-      toast.error("Failed to delete")
+    const handleDeleteItem = async (itemId) => {
+        const res = await fetch("/api/menu", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ day: selectedDay, mealTime: selectedMeal, itemId })
+        })
+        if (res.ok) {
+            toast.success("Removed")
+            fetchMenu()
+        }
     }
-  }
 
-  return (
-    <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-1">Manage Menu</h1>
-      <p className="text-gray-500 text-sm mb-6">
-        Add or update weekly mess menu
-      </p>
+    return (
+        <div className="min-h-screen bg-white">
+            {/* Header */}
+            <div className="bg-gray-900 rounded-[2rem] p-6 text-white mb-6 shadow-xl shadow-emerald-50">
+                <h1 className="text-2xl font-black tracking-tight">Manage Menu 📅</h1>
+                <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1">Warden Control Panel</p>
+            </div>
 
-      {/* Day selector */}
-      <div className="flex gap-2 overflow-x-auto pb-2 mb-3">
-        {days.map(day => (
-          <button
-            key={day}
-            onClick={() => setSelectedDay(day)}
-            className={`px-3 py-2 rounded-xl text-sm font-medium
-                        whitespace-nowrap transition-colors
-                        ${selectedDay === day
-                          ? "bg-blue-600 text-white"
-                          : "bg-white border border-gray-200 text-gray-600"
-                        }`}
-          >
-            {day.slice(0, 3)}
-          </button>
-        ))}
-      </div>
+            {/* Day Selector - Emerald Pill Style */}
+            <div className="flex gap-2 overflow-x-auto pb-4 mb-4 no-scrollbar">
+                {days.map(day => (
+                    <button key={day} onClick={() => setSelectedDay(day)}
+                        className={`px-5 py-2 rounded-full text-xs font-black uppercase tracking-widest transition-all
+                        ${selectedDay === day ? "bg-emerald-500 text-white shadow-lg shadow-emerald-100" : "bg-emerald-50 text-emerald-700"}`}>
+                        {day.slice(0, 3)}
+                    </button>
+                ))}
+            </div>
 
-      {/* Meal selector */}
-      <div className="flex gap-2 mb-6">
-        {meals.map(meal => (
-          <button
-            key={meal}
-            onClick={() => setSelectedMeal(meal)}
-            className={`flex-1 py-2 rounded-xl text-sm font-medium
-                        transition-colors
-                        ${selectedMeal === meal
-                          ? "bg-blue-600 text-white"
-                          : "bg-white border border-gray-200 text-gray-600"
-                        }`}
-          >
-            {meal}
-          </button>
-        ))}
-      </div>
+            {/* Meal Selector - Tab Style */}
+            <div className="flex bg-gray-50 p-1.5 rounded-2xl mb-6">
+                {meals.map(meal => (
+                    <button key={meal} onClick={() => setSelectedMeal(meal)}
+                        className={`flex-1 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest transition-all
+                        ${selectedMeal === meal ? "bg-white text-emerald-600 shadow-sm" : "text-gray-400"}`}>
+                        {meal}
+                    </button>
+                ))}
+            </div>
 
-      {/* Current menu display */}
-      {currentMenu ? (
-        <div className="bg-green-50 border-2 border-green-200
-                        rounded-2xl p-4 mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <p className="font-semibold text-green-800">
-              Current Menu
-            </p>
-            <button
-              onClick={handleDelete}
-              className="text-xs text-red-500 border border-red-200
-                         px-2 py-1 rounded-lg hover:bg-red-50"
-            >
-              Delete
-            </button>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {currentMenu.items.map((item, i) => (
-              <span key={i}
-                className="bg-white border border-green-200
-                           text-green-700 text-sm px-3 py-1 rounded-full">
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="bg-gray-50 border-2 border-dashed border-gray-200
-                        rounded-2xl p-4 mb-4 text-center text-gray-400">
-          No menu set for {selectedDay} {selectedMeal}
-        </div>
-      )}
-
-      {/* Add menu input */}
-      <div className="bg-white border-2 border-gray-100 rounded-2xl p-4">
-        <p className="font-medium text-gray-700 mb-2">
-          {currentMenu ? "Update Menu" : "Add Menu"}
-        </p>
-        <p className="text-xs text-gray-400 mb-3">
-          Enter items separated by commas
-        </p>
-        <textarea
-          className="w-full border-2 border-gray-200 rounded-xl p-3
-                     outline-none focus:border-blue-400 text-sm h-24"
-          placeholder="eg. Poha, Chai, Banana, Boiled Eggs"
-          value={itemsInput}
-          onChange={(e) => setItemsInput(e.target.value)}
-        />
-        <button
-          onClick={handleSave}
-          disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-xl
-                     font-medium mt-3 hover:bg-blue-700
-                     disabled:opacity-50"
-        >
-          {loading ? "Saving..." : "Save Menu"}
-        </button>
-      </div>
+            {/* List Section */}
+<div className="bg-[#F2FBF7] border-2 border-emerald-50 rounded-[2rem] p-6 mb-6">
+    <div className="flex items-center justify-between mb-4">
+        <h3 className="text-sm font-black text-gray-800 uppercase tracking-tighter">Current Menu</h3>
+        <span className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-emerald-600">
+            {/* Added optional chaining here */}
+            {currentMenu?.items?.length || 0} ITEMS
+        </span>
     </div>
-  )
+
+    <div className="space-y-3">
+        {/* FIX: Added ?. and fallback to empty array [] */}
+        {(currentMenu?.items || []).map((item) => (
+            <div key={item._id} className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-emerald-50/50 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                <span className="text-sm font-bold text-gray-700">{item.name}</span>
+                <button 
+                    onClick={() => handleDeleteItem(item._id)} 
+                    className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all active:scale-90"
+                >
+                    ✕
+                </button>
+            </div>
+        ))}
+
+        {/* Improved conditional rendering for empty states */}
+        {(!currentMenu || !currentMenu.items || currentMenu.items.length === 0) && (
+            <div className="text-center py-10">
+                <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
+                    No items scheduled
+                </p>
+                <p className="text-[10px] text-gray-300 mt-1">
+                    Select a different meal or add a new item below
+                </p>
+            </div>
+        )}
+    </div>
+</div>
+
+            {/* Input Section */}
+            <div className="fixed bottom-6 left-6 right-6 max-w-lg mx-auto">
+                <div className="flex gap-3 bg-white p-2 rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] border border-gray-100">
+                    <input value={newItem} onChange={(e) => setNewItem(e.target.value)}
+                        placeholder="Add new item (e.g. Paneer)"
+                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                    <button onClick={handleAddItem} disabled={loading}
+                        className="bg-gray-900 text-white px-6 py-3 rounded-2xl font-bold text-sm hover:bg-emerald-600 transition-all disabled:opacity-50">
+                        {loading ? "..." : "Add"}
+                    </button>
+                </div>
+            </div>
+        </div>
+    )
 }
