@@ -2,93 +2,100 @@ import { NextResponse } from "next/server";
 
 export async function POST(req) {
     try {
-        const { age, weight, height, gender, goal, dietType, mealsPerDay, activityLevel, allergies } =
-            await req.json();
+        const body = await req.json();
+        const { age, weight, height, gender, goal, activityLevel } = body;
 
-        if (!age || !weight || !height || !goal) {
-            return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
-        }
+        // STEP 1: CALCULATIONS
+        const heightInMeters = height / 100;
+        const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(1);
 
+        // FIX 1: bmi from toFixed() is a STRING — compare with Number()
+        let bmiCategory = "Normal weight";
+        if (Number(bmi) < 18.5) bmiCategory = "Underweight";
+        else if (Number(bmi) >= 25 && Number(bmi) < 30) bmiCategory = "Overweight";
+        else if (Number(bmi) >= 30) bmiCategory = "Obese";
+
+        let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+        // FIX 2: form sends "male" lowercase, not "Male"
+        bmr = gender === "male" ? bmr + 5 : bmr - 161;
+
+        // FIX 3: form sends "sedentary" lowercase, not "Sedentary"
+        const activityMultipliers = {
+            "sedentary": 1.2,
+            "light": 1.375,
+            "moderate": 1.55,
+            "active": 1.725
+        };
+        const tdee = Math.round(bmr * (activityMultipliers[activityLevel] || 1.2));
+
+        // STEP 2: STRICT PROMPT WITH EXACT JSON SCHEMA
         const prompt = `
-You are a professional nutritionist and health analyst. Analyze the health and nutrition needs for a college hostel student and provide a detailed plan suited for a mess/cafeteria food setting.
+            You are a nutrition expert for Indian college students.
+            The user has:
+            - BMI: ${bmi} (${bmiCategory})
+            - Daily caloric need (TDEE): ${tdee} kcal
+            - Goal: ${goal}
+            - Diet type: ${body.dietType}
+            - Meals per day: ${body.mealsPerDay}
+            - Allergies: ${body.allergies || "none"}
 
-User Data:
-- Age: ${age} years
-- Gender: ${gender}
-- Weight: ${weight} kg
-- Height: ${height} cm
-- Health Goal: ${goal}
-- Diet Type: ${dietType || "No preference"}
-- Meals per Day: ${mealsPerDay || 3}
-- Activity Level: ${activityLevel || "Moderate"}
-- Allergies/Restrictions: ${allergies || "None"}
-
-Respond ONLY with a valid JSON object. No markdown, no backticks, no explanation outside JSON.
-
-{
-  "bmi": "22.5",
-  "bmiCategory": "Normal weight",
-  "dailyCalories": 2200,
-  "hydration": "2.5 liters",
-  "macros": {
-    "protein": 110,
-    "carbs": 275,
-    "fat": 73
-  },
-  "micronutrients": [
-    { "name": "Iron", "recommendation": "Include spinach and lentils daily" },
-    { "name": "Calcium", "recommendation": "Have milk or curd with every meal" },
-    { "name": "Vitamin D", "recommendation": "Spend 15 mins in sunlight daily" }
-  ],
-  "mealPlan": [
-    { "meal": "Breakfast", "items": ["Poha with peanuts", "Banana", "Milk"], "calories": 450 },
-    { "meal": "Lunch", "items": ["Dal rice", "Sabzi", "Curd", "Salad"], "calories": 700 },
-    { "meal": "Snack", "items": ["Fruit chaat", "Green tea"], "calories": 200 },
-    { "meal": "Dinner", "items": ["Roti", "Paneer curry", "Soup"], "calories": 650 }
-  ],
-  "healthTips": [
-    "Eat slowly and chew thoroughly to improve digestion",
-    "Avoid skipping breakfast as it boosts metabolism",
-    "Include a rainbow of vegetables across your meals"
-  ],
-  "warnings": [],
-  "summary": "Based on your data, you have a healthy BMI. Your goal requires a moderate approach with balanced nutrition."
-}
-    `;
-
-        const geminiRes = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+            Return ONLY a valid JSON object with EXACTLY these fields, no extra text:
             {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: {
-                        temperature: 0.7,
-                        maxOutputTokens: 2048,
-                    },
-                }),
+                "summary": "One sentence of personalized advice based on their BMI and goal",
+                "macros": {
+                    "protein": <number in grams>,
+                    "carbs": <number in grams>,
+                    "fat": <number in grams>
+                },
+                "hydration": "X-Y Liters",
+                "mealPlan": [
+                    { "meal": "Breakfast", "items": ["item1", "item2"], "calories": <number> },
+                    { "meal": "Lunch", "items": ["item1", "item2"], "calories": <number> },
+                    { "meal": "Dinner", "items": ["item1", "item2"], "calories": <number> }
+                ]
             }
-        );
+
+            Rules:
+            - Total mealPlan calories must add up to roughly ${tdee} kcal
+            - Use only Indian hostel mess food: Dal, Roti, Sabzi, Rice, Poha, Eggs, Curd, Salad
+            - Respect the diet type: ${body.dietType} (no meat if vegetarian/vegan)
+            - macros must match the TDEE (protein*4 + carbs*4 + fat*9 ≈ ${tdee})
+        `;
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+
+        const geminiRes = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    temperature: 0.4,
+                    responseMimeType: "application/json", // FIX 4: camelCase
+                },
+            }),
+        });
+
+        const resText = await geminiRes.text();
 
         if (!geminiRes.ok) {
-            const errText = await geminiRes.text();
-            console.error("Gemini error:", errText);
-            throw new Error("Gemini API failed");
+            console.error("Gemini Error:", resText);
+            return NextResponse.json({ error: "Gemini API error", details: resText }, { status: geminiRes.status });
         }
 
-        const geminiData = await geminiRes.json();
-        const rawText = geminiData.candidates[0].content.parts[0].text;
+        const geminiData = JSON.parse(resText);
+        const geminiResult = JSON.parse(geminiData.candidates[0].content.parts[0].text);
 
-        const clean = rawText.replace(/```json|```/g, "").trim();
-        const result = JSON.parse(clean);
+        // FIX 5: Merge your calculated values — Gemini won't return bmi/dailyCalories
+        return NextResponse.json({
+            bmi: parseFloat(bmi),
+            bmiCategory,
+            dailyCalories: tdee,
+            ...geminiResult,
+        });
 
-        return NextResponse.json(result);
     } catch (error) {
         console.error("Health Analyzer Error:", error);
-        return NextResponse.json(
-            { error: "Failed to analyze. Please try again." },
-            { status: 500 }
-        );
+        return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
     }
 }

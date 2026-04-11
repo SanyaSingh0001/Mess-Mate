@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import ResultDisplay from "@/components/ResultDisplay";
+import ResultDisplay from "../../components/ResultDisplay";
 
 export default function ResultPage() {
     const [result, setResult] = useState(null);

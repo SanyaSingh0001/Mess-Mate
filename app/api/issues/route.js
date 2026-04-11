@@ -2,7 +2,7 @@
 // DELETE = remove issue (warden only)
 
 import connectDB from "@/lib/mongodb"
-import Issue from "@/models/Issue"
+import Issue from "@/models/Issues"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
