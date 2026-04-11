@@ -10,7 +10,8 @@ export async function GET() {
     const menu = await Menu.find({})
     return Response.json({ menu }, { status: 200 })
   } catch (error) {
-    return Response.json({ message: "Error" }, { status: 500 })
+    console.log("Menu GET error:", error)
+    return Response.json({ message: error.message }, { status: 500 })
   }
 }
 
@@ -24,15 +25,18 @@ export async function POST(request) {
       return Response.json({ message: "Not authorized" }, { status: 403 })
     }
 
-    const { day, mealTime, itemName } = await request.json()
+    const body = await request.json()
+    const { day, mealTime, itemName } = body
 
-    if (!itemName?.trim()) {
-      return Response.json({ message: "Item name required" }, { status: 400 })
+    console.log("Adding menu item:", { day, mealTime, itemName })
+
+    if (!day || !mealTime || !itemName?.trim()) {
+      return Response.json(
+        { message: "day, mealTime and itemName all required" },
+        { status: 400 }
+      )
     }
 
-    // Find existing menu for this day+meal
-    // If exists, push new item to items array
-    // If not exists, create new document
     let menu = await Menu.findOne({ day, mealTime })
 
     if (menu) {
@@ -50,7 +54,8 @@ export async function POST(request) {
     return Response.json({ message: "Item added!", menu }, { status: 201 })
 
   } catch (error) {
-    return Response.json({ message: "Error" }, { status: 500 })
+    console.log("Menu POST error:", error)
+    return Response.json({ message: error.message }, { status: 500 })
   }
 }
 
@@ -64,9 +69,11 @@ export async function DELETE(request) {
       return Response.json({ message: "Not authorized" }, { status: 403 })
     }
 
-    const { day, mealTime, itemId } = await request.json()
+    const body = await request.json()
+    const { day, mealTime, itemId } = body
 
-    // $pull removes item with matching _id from items array
+    console.log("Deleting item:", { day, mealTime, itemId })
+
     await Menu.findOneAndUpdate(
       { day, mealTime },
       { $pull: { items: { _id: itemId } } }
@@ -75,6 +82,7 @@ export async function DELETE(request) {
     return Response.json({ message: "Item removed!" }, { status: 200 })
 
   } catch (error) {
-    return Response.json({ message: "Error" }, { status: 500 })
+    console.log("Menu DELETE error:", error)
+    return Response.json({ message: error.message }, { status: 500 })
   }
 }

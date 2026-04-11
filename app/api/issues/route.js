@@ -1,54 +1,70 @@
-// PATCH = update status
-// DELETE = remove issue (warden only)
-
 import connectDB from "@/lib/mongodb"
 import Issue from "@/models/Issues"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
-export async function PATCH(request, { params }) {
-    try {
-        await connectDB()
-        const session = await getServerSession(authOptions)
 
-        if (!session || session.user.role === "student") {
-            return Response.json({ message: "Not authorized" }, { status: 403 })
-        }
 
-        const { status } = await request.json()
 
-        const issue = await Issue.findByIdAndUpdate(
-            params.id,
-            { status },
-            { new: true }
-        )
 
-        if (!issue) {
-            return Response.json({ message: "Issue not found" }, { status: 404 })
-        }
 
-        return Response.json({ message: "Updated!", issue }, { status: 200 })
+export async function POST(request) {
+  try {
+    await connectDB()
+    const session = await getServerSession(authOptions)
+    if (!session) return Response.json({ message: "Not logged in" }, { status: 401 })
 
-    } catch (error) {
-        return Response.json({ message: "Error" }, { status: 500 })
-    }
+    const body = await request.json()
+
+    // Create the issue document
+    const issue = await Issue.create({
+      studentId: session.user.id,
+      studentName: session.user.name,
+      category: body.category,
+      description: body.description,
+      // We store the dynamic details here
+      categoryDetails: body.details, 
+      status: "Pending"
+    })
+
+    return Response.json({ message: "Issue submitted!", issue }, { status: 201 })
+  } catch (error) {
+    return Response.json({ message: "Server error" }, { status: 500 })
+  }
 }
 
-export async function DELETE(request, { params }) {
-    try {
-        await connectDB()
-        const session = await getServerSession(authOptions)
+export async function GET() {
+  try {
+    await connectDB()
+    const session = await getServerSession(authOptions)
 
-        // Only warden can delete issues
-        if (!session || session.user.role !== "warden") {
-            return Response.json({ message: "Not authorized" }, { status: 403 })
-        }
-
-        await Issue.findByIdAndDelete(params.id)
-
-        return Response.json({ message: "Issue deleted!" }, { status: 200 })
-
-    } catch (error) {
-        return Response.json({ message: "Error" }, { status: 500 })
+    if (!session) {
+      return Response.json({ message: "Not logged in" }, { status: 401 })
     }
+
+    let issues
+
+    if (session.user.role === "student") {
+      issues = await Issue.find({ studentId: session.user.id })
+                          .sort({ createdAt: -1 })
+    } else {
+      issues = await Issue.find({})
+                          .sort({ createdAt: -1 })
+    }
+
+    return Response.json({ issues }, { status: 200 })
+
+  } catch (error) {
+    console.log("GET error:", error)
+    return Response.json({ message: "Server error" }, { status: 500 })
+  }
 }
+
+
+
+
+
+
+
+
+

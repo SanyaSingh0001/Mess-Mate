@@ -11,7 +11,7 @@ export async function PATCH(request, { params }) {
     try {
         await connectDB()
         const session = await getServerSession(authOptions)
-
+const {id} = await context.params;
         if (!session) {
             return Response.json(
                 { message: "Not logged in" },
@@ -30,10 +30,20 @@ export async function PATCH(request, { params }) {
         const body = await request.json()
         const { status } = body
 
+
+if(!status){
+    return Response.json({
+        message: "Status is required"
+    }, {status: 400
+    })
+}
+
+console.log("Received status update for issue", id, "to", status);
+
         // Find issue by ID and update its status
         const issue = await Issue.findByIdAndUpdate(
-            params.id,
-            { status },
+            id,
+            { status :status },
             { new: true }  // returns updated document
         )
 
@@ -50,9 +60,32 @@ export async function PATCH(request, { params }) {
         )
 
     } catch (error) {
+        console.log("PATCH error:", error)
         return Response.json(
             { message: "Error updating" },
             { status: 500 }
         )
     }
+}
+
+
+
+
+export async function DELETE(request, context) {
+  try {
+    await connectDB()
+    const session = await getServerSession(authOptions)
+    const { id } = await context.params  // ← await params
+
+    if (!session || session.user.role !== "warden") {
+      return Response.json({ message: "Not authorized" }, { status: 403 })
+    }
+
+    await Issue.findByIdAndDelete(id)
+    return Response.json({ message: "Deleted!" }, { status: 200 })
+
+  } catch (error) {
+    console.log("DELETE error:", error)
+    return Response.json({ message: error.message }, { status: 500 })
+  }
 }
