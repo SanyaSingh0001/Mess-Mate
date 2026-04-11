@@ -9,7 +9,7 @@ export default withAuth({
 export const config = {
   matcher: [
     "/student/:path*",
-    "/warden/:path*"
-   // "/mess-incharge/:path*"
+    "/warden/:path*",
+    "/mess-incharge/:path*"
   ]
 }

@@ -1,7 +1,3 @@
-// Shows weekly menu with day and meal time filters
-// Menu data is fetched from DB
-// Mess incharge adds menu from their dashboard
-
 "use client"
 
 import { useEffect, useState } from "react"
@@ -25,17 +21,22 @@ export default function MenuPage() {
       })
   }, [])
 
-  // Filter menu based on selected day and meal
   const filtered = menuData.find(
     m => m.day === selectedDay && m.mealTime === selectedMeal
   )
 
+  // This safely gets item name whether it's a string or object
+  // Handles both old data {string} and new data {name, _id}
+  const getItemName = (item) => {
+    if (typeof item === "string") return item
+    if (typeof item === "object" && item.name) return item.name
+    return ""
+  }
+
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-1">Weekly Menu</h1>
-      <p className="text-gray-500 text-sm mb-6">
-        See what's being served
-      </p>
+      <p className="text-gray-500 text-sm mb-6">See what's being served</p>
 
       {/* Day selector */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4">
@@ -43,14 +44,14 @@ export default function MenuPage() {
           <button
             key={day}
             onClick={() => setSelectedDay(day)}
-            className={`px-3 py-2 rounded-xl text-sm font-medium 
+            className={`px-3 py-2 rounded-xl text-sm font-medium
                         whitespace-nowrap transition-colors
                         ${selectedDay === day
                           ? "bg-orange-500 text-white"
                           : "bg-white text-gray-600 border border-gray-200"
                         }`}
           >
-            {day.slice(0, 3)}  {/* Shows Mon, Tue etc */}
+            {day.slice(0, 3)}
           </button>
         ))}
       </div>
@@ -73,20 +74,19 @@ export default function MenuPage() {
         ))}
       </div>
 
-      {/* Menu items */}
       {loading ? (
         <p className="text-center text-gray-400 py-10">Loading menu...</p>
-      ) : filtered ? (
+      ) : filtered && filtered.items?.length > 0 ? (
         <div className="bg-white border-2 border-orange-100 rounded-2xl p-5">
           <h3 className="font-semibold text-orange-600 mb-3">
             {selectedDay} — {selectedMeal}
           </h3>
           <div className="space-y-2">
             {filtered.items.map((item, i) => (
-              <div key={i}
-                className="flex items-center gap-2 text-gray-700">
+              <div key={i} className="flex items-center gap-2 text-gray-700">
                 <span className="text-orange-400">•</span>
-                <span>{item}</span>
+                {/* getItemName handles both string and object */}
+                <span>{getItemName(item)}</span>
               </div>
             ))}
           </div>
