@@ -47,6 +47,16 @@ export default async function StudentDashboard() {
       border: "border-blue-200",
       hover: "hover:bg-blue-100"
     },
+    // ✅ Health Analyzer card added
+    {
+      href: "/health-analyzer",
+      icon: "🥗",
+      title: "Health Analyzer",
+      desc: "Get AI-powered nutrition plan based on your mess meals",
+      bg: "bg-teal-50",
+      border: "border-teal-200",
+      hover: "hover:bg-teal-100"
+    },
     {
       href: "/student/guidelines",
       icon: "📖",

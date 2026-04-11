@@ -1,77 +1,54 @@
-import connectDB from "@/lib/mongodb";
-import Issue from "@/models/Issues";
+// PATCH = update status
+// DELETE = remove issue (warden only)
+
+import connectDB from "@/lib/mongodb"
+import Issue from "@/models/Issue"
 import { getServerSession } from "next-auth"
-import { authOptions } from "../auth/[...nextauth]/route";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
-
-
-
-//Post a new issue
-export async function POST(request) {
+export async function PATCH(request, { params }) {
     try {
         await connectDB()
-
-        //Get logged in user's session
         const session = await getServerSession(authOptions)
-        if (!session) {
-            return Response.json(
-                { message: "Not logged in" },
-                { status: 401 }
-            )
+
+        if (!session || session.user.role === "student") {
+            return Response.json({ message: "Not authorized" }, { status: 403 })
         }
 
-        //Get data sent from the form
+        const { status } = await request.json()
 
-        const body = await request.json()
-        // Create new issue in database
-        const issue = await Issue.create({
-            studentId: session.user.id,
-            studentName: session.user.name,
-
-            category: body.category,
-            foodDetails: body.foodDetails,  // will be empty if not food issue
-            description: body.description,
-            status: "Pending"
-        })
-
-        return Response.json(
-            { message: "Issue submitted!", issue },
-            { status: 201 }
+        const issue = await Issue.findByIdAndUpdate(
+            params.id,
+            { status },
+            { new: true }
         )
+
+        if (!issue) {
+            return Response.json({ message: "Issue not found" }, { status: 404 })
+        }
+
+        return Response.json({ message: "Updated!", issue }, { status: 200 })
 
     } catch (error) {
-        return Response.json(
-            { message: "Something went wrong", error },
-            { status: 500 }
-        )
+        return Response.json({ message: "Error" }, { status: 500 })
     }
 }
 
-// GET → fetch issues (student sees their own, admin sees all)
-export async function GET(request) {
+export async function DELETE(request, { params }) {
     try {
         await connectDB()
         const session = await getServerSession(authOptions)
 
-        if (!session) {
-            return Response.json({ message: "Not logged in" }, { status: 401 })
+        // Only warden can delete issues
+        if (!session || session.user.role !== "warden") {
+            return Response.json({ message: "Not authorized" }, { status: 403 })
         }
 
-        let issues
+        await Issue.findByIdAndDelete(params.id)
 
-        if (session.user.role === "student") {
-            // Student only sees their own issues
-            issues = await Issue.find({ studentId: session.user.id })
-                .sort({ createdAt: -1 })  // newest first
-        } else {
-            // Warden/mess incharge sees all issues
-            issues = await Issue.find({})
-                .sort({ createdAt: -1 })
-        }
-
-        return Response.json({ issues }, { status: 200 })
+        return Response.json({ message: "Issue deleted!" }, { status: 200 })
 
     } catch (error) {
-        return Response.json({ message: "Error fetching" }, { status: 500 })
+        return Response.json({ message: "Error" }, { status: 500 })
     }
 }

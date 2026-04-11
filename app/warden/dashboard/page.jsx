@@ -35,6 +35,15 @@ export default async function WardenDashboard() {
       bg: "bg-blue-50",
       border: "border-blue-200"
     },
+    // ✅ Health Analyzer card added
+    {
+      href: "/health-analyzer",
+      icon: "🥗",
+      title: "Health Analyzer",
+      desc: "Get AI-powered nutrition plan based on mess meals",
+      bg: "bg-teal-50",
+      border: "border-teal-200"
+    },
   ]
 
   return (
