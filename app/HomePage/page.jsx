@@ -12,8 +12,8 @@ export default function LandingPage() {
                     <span className="text-2xl font-black tracking-tight italic text-emerald-950">MessMate</span>
                 </div>
                 <div className="hidden md:flex items-center gap-8 text-[11px] font-black uppercase tracking-[0.2em] text-emerald-800/60">
-                    <a href="#about" className="hover:text-emerald-600 transition-colors">About</a>
-                    <a href="#features" className="hover:text-emerald-600 transition-colors">Features</a>
+                    <a href="/about" className="hover:text-emerald-600 transition-colors">About</a>
+                    <a href="/features" className="hover:text-emerald-600 transition-colors">Features</a>
                     <a href="#contact" className="hover:text-emerald-600 transition-colors">Contact</a>
                     {/* 1. Added Help Button in Nav */}
                     <Link href="/help" className="hover:text-emerald-600 transition-colors flex items-center gap-1.5 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">

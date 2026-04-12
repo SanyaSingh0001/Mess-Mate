@@ -54,7 +54,7 @@ export default function WardenMenuPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Header */}
-            <div className="bg-gray-900 rounded-[2rem] p-6 text-white mb-6 shadow-xl shadow-emerald-50">
+            <div className="bg-emerald-900 rounded-[2rem] p-6 text-white mb-6 shadow-xl shadow-emerald-200">
                 <h1 className="text-2xl font-black tracking-tight">Manage Menu 📅</h1>
                 <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1">Warden Control Panel</p>
             </div>
@@ -82,42 +82,42 @@ export default function WardenMenuPage() {
             </div>
 
             {/* List Section */}
-<div className="bg-[#F2FBF7] border-2 border-emerald-50 rounded-[2rem] p-6 mb-6">
-    <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-black text-gray-800 uppercase tracking-tighter">Current Menu</h3>
-        <span className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-emerald-600">
-            {/* Added optional chaining here */}
-            {currentMenu?.items?.length || 0} ITEMS
-        </span>
-    </div>
+            <div className="bg-[#F2FBF7] border-2 border-emerald-50 rounded-[2rem] p-6 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-black text-gray-800 uppercase tracking-tighter">Current Menu</h3>
+                    <span className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-emerald-600">
+                        {/* Added optional chaining here */}
+                        {currentMenu?.items?.length || 0} ITEMS
+                    </span>
+                </div>
 
-    <div className="space-y-3">
-        {/* FIX: Added ?. and fallback to empty array [] */}
-        {(currentMenu?.items || []).map((item) => (
-            <div key={item._id} className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-emerald-50/50 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <span className="text-sm font-bold text-gray-700">{item.name}</span>
-                <button 
-                    onClick={() => handleDeleteItem(item._id)} 
-                    className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all active:scale-90"
-                >
-                    ✕
-                </button>
-            </div>
-        ))}
+                <div className="space-y-3">
+                    {/* FIX: Added ?. and fallback to empty array [] */}
+                    {(currentMenu?.items || []).map((item) => (
+                        <div key={item._id} className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-emerald-50/50 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <span className="text-sm font-bold text-gray-700">{item.name}</span>
+                            <button
+                                onClick={() => handleDeleteItem(item._id)}
+                                className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all active:scale-90"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                    ))}
 
-        {/* Improved conditional rendering for empty states */}
-        {(!currentMenu || !currentMenu.items || currentMenu.items.length === 0) && (
-            <div className="text-center py-10">
-                <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
-                    No items scheduled
-                </p>
-                <p className="text-[10px] text-gray-300 mt-1">
-                    Select a different meal or add a new item below
-                </p>
+                    {/* Improved conditional rendering for empty states */}
+                    {(!currentMenu || !currentMenu.items || currentMenu.items.length === 0) && (
+                        <div className="text-center py-10">
+                            <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
+                                No items scheduled
+                            </p>
+                            <p className="text-[10px] text-gray-300 mt-1">
+                                Select a different meal or add a new item below
+                            </p>
+                        </div>
+                    )}
+                </div>
             </div>
-        )}
-    </div>
-</div>
 
             {/* Input Section */}
             <div className="fixed bottom-6 left-6 right-6 max-w-lg mx-auto">

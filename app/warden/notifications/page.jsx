@@ -58,32 +58,40 @@ export default function WardenNotificationsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-gray-800 mb-1">
-        Notifications
-      </h1>
-      <p className="text-gray-500 text-sm mb-6">
-        Send announcements to all students
-      </p>
+      {/* Same banner as issues/menu/dashboard */}
+      <div className="relative overflow-hidden bg-emerald-900 rounded-[2.5rem] p-8 text-white mb-8 shadow-2xl shadow-emerald-200">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/30 rounded-full -mr-20 -mt-20 blur-3xl" />
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-300">Warden Portal</span>
+          </div>
+          <h1 className="text-3xl font-black tracking-tight">Notifications</h1>
+          <p className="text-emerald-200/80 text-sm mt-1 font-semibold">Send announcements to all students</p>
+        </div>
+      </div>
 
-      {/* Send notification form */}
-      <div className="bg-white border-2 border-gray-100
-                      rounded-2xl p-5 mb-6">
-        <p className="font-semibold text-gray-700 mb-4">
-          New Announcement
-        </p>
+      <div className="bg-white border-2 border-emerald-50 rounded-2xl p-5 mb-6
+                      hover:border-emerald-200 transition-all duration-200">
+        <div className="flex items-center gap-2 mb-4">
+          <div className="w-8 h-8 rounded-xl bg-violet-500 flex items-center justify-center text-white text-sm">📢</div>
+          <p className="font-black text-gray-800">New Announcement</p>
+        </div>
 
         <input
-          placeholder="Title eg. Menu Change Tomorrow"
-          className="w-full border-2 border-gray-200 rounded-xl p-3
-                     outline-none focus:border-blue-400 mb-3 text-sm"
+          placeholder="Title e.g. Menu Change Tomorrow"
+          className="w-full border-2 border-emerald-100 rounded-xl p-3 mb-3
+                     outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200
+                     text-sm text-black bg-emerald-50 focus:bg-white transition-all"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
 
         <textarea
           placeholder="Write your message here..."
-          className="w-full border-2 border-gray-200 rounded-xl p-3
-                     outline-none focus:border-blue-400 h-24 text-sm"
+          className="w-full border-2 border-emerald-100 rounded-xl p-3 h-24 resize-none
+                     outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200
+                     text-sm text-black bg-emerald-50 focus:bg-white transition-all"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
@@ -91,34 +99,41 @@ export default function WardenNotificationsPage() {
         <button
           onClick={handleSend}
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-xl
-                     font-medium mt-3 hover:bg-blue-700 disabled:opacity-50"
+          className="w-full bg-emerald-900 text-white p-3.5 rounded-xl font-black mt-3
+                     hover:bg-emerald-800 active:scale-[0.98] transition-all duration-200
+                     disabled:opacity-50 shadow-md shadow-emerald-900/30"
         >
-          {loading ? "Sending..." : "Send to All Students 🔔"}
+          {loading ? (
+            <span className="flex items-center justify-center gap-2">
+              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              Sending...
+            </span>
+          ) : "Send to All Students 🔔"}
         </button>
       </div>
 
-      {/* Sent notifications list */}
-      <h2 className="font-semibold text-gray-700 mb-3">
-        Sent Notifications
-      </h2>
+      <div className="flex items-center gap-3 mb-4">
+        <h2 className="text-[11px] font-black text-emerald-900 uppercase tracking-[0.3em]">Sent Notifications</h2>
+        <div className="h-px flex-1 bg-emerald-200/60 rounded-full" />
+        <span className="text-[11px] font-black text-emerald-900 uppercase tracking-[0.2em]">{notifications.length} sent</span>
+      </div>
 
       {notifications.length === 0 ? (
-        <div className="text-center py-10 text-gray-400">
+        <div className="text-center py-10">
           <p className="text-3xl mb-2">🔕</p>
-          <p>No notifications sent yet</p>
+          <p className="text-black">No notifications sent yet</p>
         </div>
       ) : (
         <div className="space-y-3">
           {notifications.map((n) => (
             <div key={n._id}
-              className="bg-white border-2 border-gray-100
-                         rounded-2xl p-4">
+              className="bg-white border-2 border-emerald-50 rounded-2xl p-4
+                         hover:border-emerald-200 hover:shadow-md transition-all duration-200">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
-                  <p className="font-semibold text-gray-800">{n.title}</p>
-                  <p className="text-sm text-gray-600 mt-1">{n.message}</p>
-                  <p className="text-xs text-gray-400 mt-2">
+                  <p className="font-semibold text-black">{n.title}</p>
+                  <p className="text-sm text-black mt-1">{n.message}</p>
+                  <p className="text-xs text-black mt-2">
                     By {n.createdBy} • {new Date(n.createdAt)
                       .toLocaleDateString("en-IN", {
                         day: "numeric",
