@@ -2,6 +2,10 @@ import React from 'react';
 import Link from 'next/link';
 
 export default function FeaturesPage() {
+    <Link href="/HomePage" className="flex items-center gap-2 group">
+                    <div className="bg-emerald-500 p-2 rounded-xl text-white text-xl shadow-lg shadow-emerald-100 group-hover:rotate-12 transition-transform">🍱</div>
+                    <span className="text-2xl font-black tracking-tight text-gray-900 italic">MessMate</span>
+    </Link>
     const mainFeatures = [
         {
             title: "AI Nutrition Analysis",

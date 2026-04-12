@@ -31,15 +31,22 @@ function CategoryIcon({ cat }) {
 }
 
 export default function WardenIssuesPage() {
-  const [issues,  setIssues]  = useState([])
+  const [issues, setIssues] = useState([])
+  const [analytics, setAnalytics] = useState(null) // New state for overview
   const [loading, setLoading] = useState(true)
   const [filter,  setFilter]  = useState("All")
 
   const fetchIssues = async () => {
-    const res  = await fetch("/api/issues")
-    const data = await res.json()
-    setIssues(data.issues || [])
-    setLoading(false)
+    try {
+      const res = await fetch("/api/issues")
+      const data = await res.json()
+      setIssues(data.issues || [])
+      setAnalytics(data.analytics || null) // Capture analytics from API
+    } catch (error) {
+      console.error("Fetch error:", error)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -49,17 +56,16 @@ export default function WardenIssuesPage() {
   }, [])
 
   const updateStatus = async (issueId, newStatus) => {
-    console.log("Updating issue", issueId, "to status", newStatus)
     const res = await fetch(`/api/issues/${issueId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: newStatus })
     })
-    const data = await res.json()
-    console.log("Response:", data)
+  
     if (res.ok) {
       toast.success("Status updated!")
-      setIssues(prev => prev.map(i => i._id === issueId ? { ...i, status: newStatus } : i))
+      // Refresh issues to update analytics totals simultaneously
+      fetchIssues()
     } else {
       toast.error("Failed to update")
     }
@@ -69,7 +75,7 @@ export default function WardenIssuesPage() {
     const res = await fetch(`/api/issues/${issueId}`, { method: "DELETE" })
     if (res.ok) {
       toast.success("Issue removed!")
-      setIssues(prev => prev.filter(i => i._id !== issueId))
+      fetchIssues()
     } else {
       toast.error("Failed to delete")
     }

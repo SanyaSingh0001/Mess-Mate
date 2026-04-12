@@ -229,7 +229,7 @@ export default function LandingPage() {
                             <div className="space-y-6 pt-4">
                                 <div className="flex items-center gap-5 text-white">
                                     <div className="h-12 w-12 rounded-2xl bg-emerald-900 border border-emerald-800 flex items-center justify-center text-xl shadow-inner">📍</div>
-                                    <span className="text-sm font-bold text-emerald-50">LPU Campus, Punjab, India</span>
+                                    <span className="text-sm font-bold text-emerald-50">NIT Patna, Bihar, India</span>
                                 </div>
                                 <div className="flex items-center gap-5 text-white">
                                     <div className="h-12 w-12 rounded-2xl bg-emerald-900 border border-emerald-800 flex items-center justify-center text-xl shadow-inner">✉️</div>
