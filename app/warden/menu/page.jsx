@@ -54,7 +54,7 @@ export default function WardenMenuPage() {
     return (
         <div className="min-h-screen bg-white">
             {/* Header */}
-            <div className="bg-gray-900 rounded-[2rem] p-6 text-white mb-6 shadow-xl shadow-emerald-50">
+            <div className="bg-emerald-900 rounded-[2rem] p-6 text-white mb-6 shadow-xl shadow-emerald-200">
                 <h1 className="text-2xl font-black tracking-tight">Manage Menu 📅</h1>
                 <p className="text-emerald-400 text-xs font-bold uppercase tracking-widest mt-1">Warden Control Panel</p>
             </div>
