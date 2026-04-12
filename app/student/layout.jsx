@@ -251,7 +251,7 @@ export default function StudentLayout({ children }) {
               </div>
             </div>
 
-            <button className="st-logout" onClick={() => signOut({ callbackUrl: "/login", redirect: true })}>
+            <button className="st-logout" onClick={() => signOut({ callbackUrl: "/login" })}>
               Logout
             </button>
           </div>

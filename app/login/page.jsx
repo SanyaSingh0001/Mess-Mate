@@ -1,32 +1,16 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { signIn, useSession } from "next-auth/react"
+import { useState } from "react"
+import { signIn } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import toast from "react-hot-toast"
 
 export default function LoginPage() {
   const router = useRouter()
-  const { data: session, status } = useSession()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
-
-  // If already logged in, redirect forward
-  // This prevents back button from showing login page
-  useEffect(() => {
-    if (status === "authenticated" && session) {
-      if (session.user.role === "student")
-        router.replace("/student/dashboard")
-      else if (session.user.role === "warden")
-        router.replace("/warden/dashboard")
-      else if (session.user.role === "mess_incharge")
-        router.replace("/mess-incharge/dashboard")
-      else if (session.user.role === "ngo")
-        router.replace("/ngo/dashboard")
-    }
-  }, [status, session])
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -48,25 +32,14 @@ export default function LoginPage() {
     }
 
     const res = await fetch("/api/auth/session")
-    const sessionData = await res.json()
+    const session = await res.json()
 
-    // Use replace instead of push
-    // replace removes login from history
-    // so back button skips it completely
-    if (sessionData?.user?.role === "student")
-      router.replace("/student/dashboard")
-    else if (sessionData?.user?.role === "warden")
-      router.replace("/warden/dashboard")
-    else if (sessionData?.user?.role === "mess_incharge")
-      router.replace("/mess-incharge/dashboard")
-    else if (sessionData?.user?.role === "ngo")
-      router.replace("/ngo/dashboard")
+    if (session?.user?.role === "student") router.push("/student/dashboard")
+    else if (session?.user?.role === "warden") router.push("/warden/dashboard")
+    else if (session?.user?.role === "mess_incharge") router.push("/mess-incharge/dashboard")
 
     setLoading(false)
   }
-
-  // Show nothing while checking session
-  if (status === "loading") return null
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-white font-sans selection:bg-emerald-100 overflow-hidden">
@@ -185,4 +158,4 @@ export default function LoginPage() {
 
     </div>
   )
-}
+} 
