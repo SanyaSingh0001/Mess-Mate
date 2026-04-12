@@ -208,7 +208,7 @@ export default function WardenLayout({ children }) {
 
             <button
               className="logout-btn"
-              onClick={() => signOut({ callbackUrl: "/login", redirect: true })}
+              onClick={() => signOut({ callbackUrl: "/login" })}
             >
               Logout
             </button>
