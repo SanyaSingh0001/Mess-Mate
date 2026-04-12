@@ -14,15 +14,15 @@ const navItems = [
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         width="22" height="22">
-        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-        <path d="M9 21V12h6v9"/>
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+        <path d="M9 21V12h6v9" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor"
         width="22" height="22">
-        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-        <path fill="white" d="M9 21V12h6v9"/>
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+        <path fill="white" d="M9 21V12h6v9" />
       </svg>
     ),
   },
@@ -33,17 +33,17 @@ const navItems = [
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         width="22" height="22">
-        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-        <line x1="12" y1="9" x2="12" y2="13"/>
-        <line x1="12" y1="17" x2="12.01" y2="17"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor"
         width="22" height="22">
-        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-        <line x1="12" y1="9" x2="12" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="12" y1="17" x2="12.01" y2="17" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="12" y1="17" x2="12.01" y2="17" stroke="white" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -54,24 +54,24 @@ const navItems = [
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         width="22" height="22">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-        <line x1="16" y1="2" x2="16" y2="6"/>
-        <line x1="8" y1="2" x2="8" y2="6"/>
-        <line x1="3" y1="10" x2="21" y2="10"/>
-        <line x1="8" y1="14" x2="8" y2="14"/>
-        <line x1="12" y1="14" x2="12" y2="14"/>
-        <line x1="16" y1="14" x2="16" y2="14"/>
-        <line x1="8" y1="18" x2="8" y2="18"/>
-        <line x1="12" y1="18" x2="12" y2="18"/>
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+        <line x1="8" y1="14" x2="8" y2="14" />
+        <line x1="12" y1="14" x2="12" y2="14" />
+        <line x1="16" y1="14" x2="16" y2="14" />
+        <line x1="8" y1="18" x2="8" y2="18" />
+        <line x1="12" y1="18" x2="12" y2="18" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor"
         width="22" height="22">
-        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-        <line x1="16" y1="2" x2="16" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="8" y1="2" x2="8" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="3" y1="10" x2="21" y2="10" stroke="white" strokeWidth="2"/>
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+        <line x1="16" y1="2" x2="16" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="8" y1="2" x2="8" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="3" y1="10" x2="21" y2="10" stroke="white" strokeWidth="2" />
       </svg>
     ),
   },
@@ -82,16 +82,16 @@ const navItems = [
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
         width="22" height="22">
-        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 01-3.46 0" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor"
         width="22" height="22">
-        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
         <path fill="none" stroke="white" strokeWidth="2" strokeLinecap="round"
-          d="M13.73 21a2 2 0 01-3.46 0"/>
+          d="M13.73 21a2 2 0 01-3.46 0" />
       </svg>
     ),
   },
@@ -186,29 +186,29 @@ export default function WardenLayout({ children }) {
         {/* ── Top navbar ── */}
         <nav className="top-navbar">
           <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div
                 className="group"
                 style={{
-                  background:"#059669", padding:8, borderRadius:12,
-                  boxShadow:"0 4px 14px rgba(5,150,105,0.40)",
-                  fontSize:20, lineHeight:1, display:"flex", alignItems:"center",
-                  transition:"transform 0.3s ease",
+                  background: "#059669", padding: 8, borderRadius: 12,
+                  boxShadow: "0 4px 14px rgba(5,150,105,0.40)",
+                  fontSize: 20, lineHeight: 1, display: "flex", alignItems: "center",
+                  transition: "transform 0.3s ease",
                 }}
-                onMouseEnter={e => e.currentTarget.style.transform="rotate(12deg)"}
-                onMouseLeave={e => e.currentTarget.style.transform="rotate(0deg)"}
+                onMouseEnter={e => e.currentTarget.style.transform = "rotate(12deg)"}
+                onMouseLeave={e => e.currentTarget.style.transform = "rotate(0deg)"}
               >
                 🍱
               </div>
               <div>
-                <p style={{ fontWeight:900, fontStyle:"italic", color:"#111827", fontSize:16, margin:0, lineHeight:1.1 }}>MessMate</p>
-                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0, letterSpacing:"0.07em", textTransform:"uppercase" }}>Warden Portal</p>
+                <p style={{ fontWeight: 900, fontStyle: "italic", color: "#111827", fontSize: 16, margin: 0, lineHeight: 1.1 }}>MessMate</p>
+                <p style={{ fontSize: 9, color: "#6b7280", fontWeight: 700, margin: 0, letterSpacing: "0.07em", textTransform: "uppercase" }}>Warden Portal</p>
               </div>
             </div>
 
             <button
               className="logout-btn"
-              onClick={() => signOut({ callbackUrl: "/login" })}
+              onClick={() => signOut({ callbackUrl: "/login", redirect: true })}
             >
               Logout
             </button>

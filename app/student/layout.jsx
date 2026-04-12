@@ -17,14 +17,14 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-        <path d="M9 21V12h6v9"/>
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+        <path d="M9 21V12h6v9" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/>
-        <path fill="white" d="M9 21V12h6v9"/>
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" />
+        <path fill="white" d="M9 21V12h6v9" />
       </svg>
     ),
     accent: "#059669",
@@ -35,16 +35,16 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-        <line x1="12" y1="9" x2="12" y2="13"/>
-        <line x1="12" y1="17" x2="12.01" y2="17"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-        <line x1="12" y1="9" x2="12" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="12" y1="17" x2="12.01" y2="17" stroke="white" strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="12" y1="17" x2="12.01" y2="17" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
     ),
     accent: "#ef4444",
@@ -55,19 +55,19 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/>
-        <line x1="7" y1="2" x2="7" y2="11"/>
-        <path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
-        <line x1="4" y1="20" x2="20" y2="4" strokeWidth="2.2"/>
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2" />
+        <line x1="7" y1="2" x2="7" y2="11" />
+        <path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
+        <line x1="4" y1="20" x2="20" y2="4" strokeWidth="2.2" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="white"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2"/>
-        <line x1="7" y1="2" x2="7" y2="11"/>
-        <path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
-        <line x1="4" y1="20" x2="20" y2="4" strokeWidth="2.2"/>
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2" />
+        <line x1="7" y1="2" x2="7" y2="11" />
+        <path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />
+        <line x1="4" y1="20" x2="20" y2="4" strokeWidth="2.2" />
       </svg>
     ),
     accent: "#f97316",
@@ -78,22 +78,22 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <rect x="3" y="4" width="18" height="18" rx="2"/>
-        <line x1="16" y1="2" x2="16" y2="6"/>
-        <line x1="8"  y1="2" x2="8"  y2="6"/>
-        <line x1="3"  y1="10" x2="21" y2="10"/>
-        <line x1="8"  y1="14" x2="16" y2="14"/>
-        <line x1="8"  y1="18" x2="13" y2="18"/>
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+        <line x1="8" y1="14" x2="16" y2="14" />
+        <line x1="8" y1="18" x2="13" y2="18" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <rect x="3" y="4" width="18" height="18" rx="2"/>
-        <line x1="16" y1="2" x2="16" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="8"  y1="2" x2="8"  y2="6" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="3"  y1="10" x2="21" y2="10" stroke="white" strokeWidth="2"/>
-        <line x1="8"  y1="14" x2="16" y2="14" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="8"  y1="18" x2="13" y2="18" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="8" y1="2" x2="8" y2="6" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="3" y1="10" x2="21" y2="10" stroke="white" strokeWidth="2" />
+        <line x1="8" y1="14" x2="16" y2="14" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="8" y1="18" x2="13" y2="18" stroke="white" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     accent: "#10b981",
@@ -104,19 +104,19 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-        <line x1="16" y1="13" x2="8" y2="13"/>
-        <line x1="16" y1="17" x2="8" y2="17"/>
-        <polyline points="10 9 9 9 8 9"/>
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+        <polyline points="10 9 9 9 8 9" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-        <polyline points="14 2 14 8 20 8" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-        <line x1="16" y1="13" x2="8" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="16" y1="17" x2="8" y2="17" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+        <polyline points="14 2 14 8 20 8" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" />
+        <line x1="16" y1="13" x2="8" y2="13" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="16" y1="17" x2="8" y2="17" stroke="white" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     accent: "#8b5cf6",
@@ -127,18 +127,18 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-        <line x1="9" y1="7" x2="15" y2="7"/>
-        <line x1="9" y1="11" x2="15" y2="11"/>
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+        <line x1="9" y1="7" x2="15" y2="7" />
+        <line x1="9" y1="11" x2="15" y2="11" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
-        <line x1="9" y1="7" x2="15" y2="7" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        <line x1="9" y1="11" x2="15" y2="11" stroke="white" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" />
+        <line x1="9" y1="7" x2="15" y2="7" stroke="white" strokeWidth="2" strokeLinecap="round" />
+        <line x1="9" y1="11" x2="15" y2="11" stroke="white" strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
     accent: "#3b82f6",
@@ -149,14 +149,14 @@ const navItems = [
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path d="M13.73 21a2 2 0 01-3.46 0" />
       </svg>
     ),
     activeIcon: (
       <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" d="M13.73 21a2 2 0 01-3.46 0"/>
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+        <path fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" d="M13.73 21a2 2 0 01-3.46 0" />
       </svg>
     ),
     accent: "#f59e0b",
@@ -218,60 +218,62 @@ export default function StudentLayout({ children }) {
         .st-logout:active { transform: scale(0.97); }
       `}</style>
 
-      <div className="min-h-screen" style={{ background:"#F8F9FA" }}>
+      <div className="min-h-screen" style={{ background: "#F8F9FA" }}>
 
         {/* ── Top navbar ── */}
         <nav style={{
-          background:"#fff", borderBottom:"1px solid #e5e7eb",
-          position:"sticky", top:0, zIndex:50,
-          boxShadow:"0 1px 8px rgba(5,150,105,0.07)",
+          background: "#fff", borderBottom: "1px solid #e5e7eb",
+          position: "sticky", top: 0, zIndex: 50,
+          boxShadow: "0 1px 8px rgba(5,150,105,0.07)",
         }}>
-          <div style={{ maxWidth:896, margin:"0 auto", padding:"12px 16px",
-            display:"flex", alignItems:"center", justifyContent:"space-between" }}>
+          <div style={{
+            maxWidth: 896, margin: "0 auto", padding: "12px 16px",
+            display: "flex", alignItems: "center", justifyContent: "space-between"
+          }}>
 
             {/* Brand */}
-            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div
                 style={{
-                  background:"#059669", padding:8, borderRadius:12,
-                  boxShadow:"0 4px 14px rgba(5,150,105,0.40)",
-                  fontSize:20, lineHeight:1, display:"flex", alignItems:"center",
-                  transition:"transform 0.3s ease", cursor:"default",
+                  background: "#059669", padding: 8, borderRadius: 12,
+                  boxShadow: "0 4px 14px rgba(5,150,105,0.40)",
+                  fontSize: 20, lineHeight: 1, display: "flex", alignItems: "center",
+                  transition: "transform 0.3s ease", cursor: "default",
                 }}
-                onMouseEnter={e => e.currentTarget.style.transform="rotate(12deg)"}
-                onMouseLeave={e => e.currentTarget.style.transform="rotate(0deg)"}
+                onMouseEnter={e => e.currentTarget.style.transform = "rotate(12deg)"}
+                onMouseLeave={e => e.currentTarget.style.transform = "rotate(0deg)"}
               >
                 🍱
               </div>
               <div>
-                <p style={{ fontWeight:900, fontStyle:"italic", color:"#111827", fontSize:16, margin:0, lineHeight:1.1 }}>MessMate</p>
-                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0, letterSpacing:"0.07em", textTransform:"uppercase" }}>Student Portal</p>
+                <p style={{ fontWeight: 900, fontStyle: "italic", color: "#111827", fontSize: 16, margin: 0, lineHeight: 1.1 }}>MessMate</p>
+                <p style={{ fontSize: 9, color: "#6b7280", fontWeight: 700, margin: 0, letterSpacing: "0.07em", textTransform: "uppercase" }}>Student Portal</p>
               </div>
             </div>
 
-            <button className="st-logout" onClick={() => signOut({ callbackUrl:"/login" })}>
+            <button className="st-logout" onClick={() => signOut({ callbackUrl: "/login", redirect: true })}>
               Logout
             </button>
           </div>
         </nav>
 
         {/* ── Page content ── */}
-        <main style={{ maxWidth:896, margin:"0 auto", padding:"24px 16px" }}>
+        <main style={{ maxWidth: 896, margin: "0 auto", padding: "24px 16px" }}>
           {children}
         </main>
 
         {/* ── Bottom nav ── */}
         <nav style={{
-          position:"fixed", bottom:0, left:0, right:0,
-          background:"rgba(255,255,255,0.97)",
-          backdropFilter:"blur(12px)",
-          borderTop:"1px solid #e5e7eb",
-          zIndex:50,
-          boxShadow:"0 -4px 20px rgba(5,150,105,0.07)",
+          position: "fixed", bottom: 0, left: 0, right: 0,
+          background: "rgba(255,255,255,0.97)",
+          backdropFilter: "blur(12px)",
+          borderTop: "1px solid #e5e7eb",
+          zIndex: 50,
+          boxShadow: "0 -4px 20px rgba(5,150,105,0.07)",
         }}>
           <div style={{
-            display:"flex", justifyContent:"space-around", alignItems:"center",
-            padding:"6px 4px 8px",
+            display: "flex", justifyContent: "space-around", alignItems: "center",
+            padding: "6px 4px 8px",
           }}>
             {navItems.map((item) => {
               const isActive = pathname === item.href
@@ -282,7 +284,7 @@ export default function StudentLayout({ children }) {
                     className={`st-icon-pill${isActive ? " active" : ""}`}
                     style={isActive ? { background: item.accent } : {}}
                   >
-                    <span style={{ color: isActive ? "#fff" : "#374151", display:"flex" }}>
+                    <span style={{ color: isActive ? "#fff" : "#374151", display: "flex" }}>
                       {isActive ? item.activeIcon : item.icon}
                     </span>
                   </div>
