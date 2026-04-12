@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
+import { SessionProvider } from "next-auth/react"
 
 const navItems = [
   { href: "/mess-incharge/dashboard", label: "Home",   icon: "🏠" },
@@ -15,8 +16,9 @@ export default function MessInchargeLayout({ children }) {
   const pathname = usePathname()
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/*<nav className="bg-white border-b border-gray-200
+    <SessionProvider>
+      <div className="min-h-screen bg-gray-50">
+      <nav className="bg-white border-b border-gray-200
                       sticky top-0 z-50 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 py-3
                         flex items-center justify-between">
@@ -28,29 +30,24 @@ export default function MessInchargeLayout({ children }) {
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-sm text-red-500 border border-red-200
-                       px-3 py-1 rounded-lg hover:bg-red-50"
+            className="text-sm text-red-500 border border-red-200 px-3 py-1 rounded-lg hover:bg-red-50"
           >
             Logout
           </button>
         </div>
       </nav>
-*/}
+
       <main className="max-w-4xl mx-auto px-4 py-6">
         {children}
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-white
-                      border-t border-gray-200 z-50">
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
         <div className="flex justify-around items-center py-2">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center p-2 text-xs
-                          ${pathname === item.href
-                            ? "text-green-600"
-                            : "text-gray-400"
+              className={`flex flex-col items-center p-2 text-xs ${pathname === item.href ? "text-green-600": "text-gray-400"
                           }`}
             >
               <span className="text-xl">{item.icon}</span>
@@ -61,6 +58,7 @@ export default function MessInchargeLayout({ children }) {
       </nav>
 
       <div className="h-20" />
-    </div>
+      </div>
+    </SessionProvider>
   )
 }

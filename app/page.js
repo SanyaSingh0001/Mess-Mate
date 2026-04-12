@@ -13,5 +13,5 @@ export default async function Home() {
   }
 
   // If not logged in, go to login
-  redirect("/login")
+  redirect("/HomePage")
 }

@@ -4,10 +4,6 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
 
-
-
-
-
 export async function POST(request) {
   try {
     await connectDB()
@@ -42,26 +38,43 @@ export async function GET() {
       return Response.json({ message: "Not logged in" }, { status: 401 })
     }
 
-    let issues
-
     if (session.user.role === "student") {
-      issues = await Issue.find({ studentId: session.user.id })
-                          .sort({ createdAt: -1 })
-    } else {
-      issues = await Issue.find({})
-                          .sort({ createdAt: -1 })
+      const issues = await Issue.find({ studentId: session.user.id }).sort({ createdAt: -1 })
+      return Response.json({ issues }, { status: 200 })
     }
 
-    return Response.json({ issues }, { status: 200 })
+    // --- WARDEN ANALYTICS ---
+    // 1. Get all issues
+    const issues = await Issue.find({}).sort({ createdAt: -1 })
+
+    // 2. Aggregate counts per category
+    const stats = await Issue.aggregate([
+      {
+        $group: {
+          _id: "$category",
+          count: { $sum: 1 }
+        }
+      },
+      { $sort: { count: -1 } } // Highest count first
+    ])
+
+    // Find the most raised category
+    const topIssue = stats.length > 0 ? stats[0] : { _id: "None", count: 0 }
+
+    return Response.json({ 
+      issues, 
+      analytics: {
+        total: issues.length,
+        topCategory: topIssue._id,
+        topCount: topIssue.count,
+        breakdown: stats
+      }
+    }, { status: 200 })
 
   } catch (error) {
-    console.log("GET error:", error)
     return Response.json({ message: "Server error" }, { status: 500 })
   }
 }
-
-
-
 
 
 

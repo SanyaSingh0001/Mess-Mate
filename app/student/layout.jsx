@@ -7,6 +7,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
+import { SessionProvider } from "next-auth/react"
 
 const navItems = [
   { href: "/student/dashboard",  label: "Home",       icon: "🏠" },
@@ -24,7 +25,8 @@ export default function StudentLayout({ children }) {
   // used to highlight active nav item
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <SessionProvider>
+      <div className="min-h-screen bg-gray-50">
 
       {/* Top navbar */}
       <nav className="bg-white border-b border-gray-200  sticky top-0 z-50 shadow-sm">
@@ -69,6 +71,7 @@ export default function StudentLayout({ children }) {
 
       {/* Bottom padding so content doesnt hide behind bottom nav */}
       <div className="h-20" />
-    </div>
+      </div>
+    </SessionProvider>
   )
 }

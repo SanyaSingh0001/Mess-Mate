@@ -4,13 +4,12 @@ import { getServerSession } from "next-auth"
 import { authOptions } from "@/app/api/auth/[...nextauth]/route"
 
 // GET = anyone can fetch menu
-export async function GET() {
+export async function GET(request) {
   try {
     await connectDB()
     const menu = await Menu.find({})
     return Response.json({ menu }, { status: 200 })
   } catch (error) {
-    console.log("Menu GET error:", error)
     return Response.json({ message: error.message }, { status: 500 })
   }
 }
@@ -60,29 +59,27 @@ export async function POST(request) {
 }
 
 // DELETE = remove single item by itemId from a day+meal
+
 export async function DELETE(request) {
   try {
     await connectDB()
     const session = await getServerSession(authOptions)
 
-    if (!session || session.user.role === "student") {
-      return Response.json({ message: "Not authorized" }, { status: 403 })
+    const allowedRoles = ["warden", "admin", "Warden", "Admin"]
+    if (!session || !allowedRoles.includes(session.user.role)) {
+      return Response.json({ message: "Access Denied" }, { status: 403 })
     }
 
-    const body = await request.json()
-    const { day, mealTime, itemId } = body
+    const { day, mealTime, itemId } = await request.json()
 
-    console.log("Deleting item:", { day, mealTime, itemId })
-
-    await Menu.findOneAndUpdate(
+    const menu = await Menu.findOneAndUpdate(
       { day, mealTime },
-      { $pull: { items: { _id: itemId } } }
+      { $pull: { items: { _id: itemId } } },
+      { new: true }
     )
 
-    return Response.json({ message: "Item removed!" }, { status: 200 })
-
+    return Response.json({ message: "Item removed", menu }, { status: 200 })
   } catch (error) {
-    console.log("Menu DELETE error:", error)
     return Response.json({ message: error.message }, { status: 500 })
   }
 }

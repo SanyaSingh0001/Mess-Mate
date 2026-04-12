@@ -82,44 +82,66 @@ export default function WardenMenuPage() {
             </div>
 
             {/* List Section */}
-<div className="bg-[#F2FBF7] border-2 border-emerald-50 rounded-[2rem] p-6 mb-6">
-    <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-black text-gray-800 uppercase tracking-tighter">Current Menu</h3>
-        <span className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-emerald-600">
-            {/* Added optional chaining here */}
-            {currentMenu?.items?.length || 0} ITEMS
-        </span>
-    </div>
+            <div className="bg-[#F2FBF7] border-2 border-emerald-50 rounded-[2rem] p-6 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-sm font-black text-gray-800 uppercase tracking-tighter">Current Menu</h3>
+                    <span className="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-emerald-600">
+                        {/* Added optional chaining here */}
+                        {currentMenu?.items?.length || 0} ITEMS
+                    </span>
+                </div>
 
-    <div className="space-y-3">
-        {/* FIX: Added ?. and fallback to empty array [] */}
-        {(currentMenu?.items || []).map((item) => (
-            <div key={item._id} className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-emerald-50/50 animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <span className="text-sm font-bold text-gray-700">{item.name}</span>
-                <button 
-                    onClick={() => handleDeleteItem(item._id)} 
-                    className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all active:scale-90"
-                >
-                    ✕
-                </button>
-            </div>
-        ))}
+                <div className="space-y-3">
+                    {/* FIX: Added ?. and fallback to empty array [] */}
+                    {(currentMenu?.items || []).map((item) => (
+                        <div key={item._id} className="flex items-center justify-between bg-white p-4 rounded-2xl shadow-sm border border-emerald-50/50 animate-in fade-in slide-in-from-bottom-2 duration-300">
+                            <span className="text-sm font-bold text-gray-700">{item.name}</span>
+                            <button
+                                onClick={() => handleDeleteItem(item._id)}
+                                className="w-8 h-8 rounded-full bg-red-50 text-red-500 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all active:scale-90"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                    ))}
 
-        {/* Improved conditional rendering for empty states */}
-        {(!currentMenu || !currentMenu.items || currentMenu.items.length === 0) && (
-            <div className="text-center py-10">
-                <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
-                    No items scheduled
-                </p>
-                <p className="text-[10px] text-gray-300 mt-1">
-                    Select a different meal or add a new item below
-                </p>
+                    {/* Improved conditional rendering for empty states */}
+                    {(!currentMenu || !currentMenu.items || currentMenu.items.length === 0) && (
+                        <div className="text-center py-10">
+                            <p className="text-gray-400 text-xs font-medium uppercase tracking-widest">
+                                No items scheduled
+                            </p>
+                            <p className="text-[10px] text-gray-300 mt-1">
+                                Select a different meal or add a new item below
+                            </p>
+                        </div>
+                    )}
+                </div>
             </div>
-        )}
-    </div>
-</div>
 
             {/* Input Section */}
+            {/* Inline Add Section */}
+            <div className="bg-white border-2 border-emerald-100 rounded-[2rem] p-5 mb-28">
+                <h3 className="text-xs font-black text-gray-500 uppercase tracking-widest mb-3">Add Item</h3>
+                <div className="flex gap-3">
+                    <input
+                        value={newItem}
+                        onChange={(e) => setNewItem(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleAddItem()}
+                        placeholder={`e.g. Paneer for ${selectedDay} ${selectedMeal}`}
+                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium bg-gray-50 border border-gray-100 focus:border-emerald-300 focus:bg-white transition-all"
+                    />
+                    <button
+                        onClick={handleAddItem}
+                        disabled={loading}
+                        className="bg-emerald-500 text-white px-6 py-3 rounded-2xl font-black text-sm hover:bg-emerald-600 active:scale-95 transition-all disabled:opacity-50 shadow-lg shadow-emerald-100"
+                    >
+                        {loading ? "..." : "+ Add"}
+                    </button>
+                </div>
+            </div>
+
+            {/* Fixed Bottom Bar — keep or remove this if you prefer only the inline one */}
             <div className="fixed bottom-6 left-6 right-6 max-w-lg mx-auto">
                 <div className="flex gap-3 bg-white p-2 rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] border border-gray-100">
                     <input value={newItem} onChange={(e) => setNewItem(e.target.value)}
