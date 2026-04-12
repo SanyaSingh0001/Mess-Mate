@@ -10,8 +10,7 @@ const MenuItemSchema = new mongoose.Schema({
 const MenuSchema = new mongoose.Schema({
   day: {
     type: String,
-    enum: ["Monday","Tuesday","Wednesday",
-           "Thursday","Friday","Saturday","Sunday"]
+    enum: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
   },
   mealTime: {
     type: String,

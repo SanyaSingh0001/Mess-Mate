@@ -30,14 +30,13 @@ export default function MessInchargeLayout({ children }) {
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-sm text-red-500 border border-red-200
-                       px-3 py-1 rounded-lg hover:bg-red-50"
+            className="text-sm text-red-500 border border-red-200 px-3 py-1 rounded-lg hover:bg-red-50"
           >
             Logout
           </button>
         </div>
       </nav>
-*/}
+
       <main className="max-w-4xl mx-auto px-4 py-6">
         {children}
       </main>

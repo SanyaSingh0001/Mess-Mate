@@ -30,9 +30,7 @@ export default function WardenLayout({ children }) {
           </div>
           <button
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="text-sm text-red-500 hover:text-red-600
-                       font-medium border border-red-200
-                       px-3 py-1 rounded-lg hover:bg-red-50"
+            className="text-sm text-red-500 hover:text-red-600 font-medium border border-red-200 px-3 py-1 rounded-lg hover:bg-red-50"
           >
             Logout
           </button>
@@ -43,18 +41,13 @@ export default function WardenLayout({ children }) {
         {children}
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-white
-                      border-t border-gray-200 z-50">
+      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50">
         <div className="flex justify-around items-center py-2">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center p-2 rounded-lg
-                          text-xs transition-colors
-                          ${pathname === item.href
-                            ? "text-blue-600"
-                            : "text-gray-400"
+              className={`flex flex-col items-center p-2 rounded-lg text-xs transition-colors ${pathname === item.href? "text-blue-600": "text-gray-400"
                           }`}
             >
               <span className="text-xl">{item.icon}</span>
