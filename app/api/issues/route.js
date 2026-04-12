@@ -19,7 +19,7 @@ export async function POST(request) {
       category: body.category,
       description: body.description,
       // We store the dynamic details here
-      categoryDetails: body.details, 
+      categoryDetails: body.details,
       status: "Pending"
     })
 
@@ -61,8 +61,8 @@ export async function GET() {
     // Find the most raised category
     const topIssue = stats.length > 0 ? stats[0] : { _id: "None", count: 0 }
 
-    return Response.json({ 
-      issues, 
+    return Response.json({
+      issues,
       analytics: {
         total: issues.length,
         topCategory: topIssue._id,
@@ -75,9 +75,3 @@ export async function GET() {
     return Response.json({ message: "Server error" }, { status: 500 })
   }
 }
-
-
-
-
-
-

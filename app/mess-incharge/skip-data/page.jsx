@@ -82,7 +82,6 @@ function RingProgress({ value, total, color, size = 56, strokeW = 5 }) {
 export default function SkipDataPage() {
   const [skipData, setSkipData] = useState(null)
   const [loading, setLoading] = useState(true)
-  const [hoveredMeal, setHoveredMeal] = useState(null)
 
   const fetchData = async () => {
     const res = await fetch("/api/skip-meal")
@@ -147,21 +146,6 @@ export default function SkipDataPage() {
           box-shadow: 0 12px 32px rgba(5,150,105,0.18), 0 0 0 2px #000 !important;
         }
         .meal-card:active { transform: scale(0.98); transition-duration: 0.12s; }
-
-        /* ── Tooltip fade+slide ── */
-        .meal-tooltip {
-          position: absolute;
-          bottom: calc(100% + 10px);
-          left: 50%; transform: translateX(-50%) translateY(8px);
-          opacity: 0; pointer-events: none;
-          transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
-          z-index: 50;
-          width: 220px;
-        }
-        .meal-card:hover .meal-tooltip {
-          opacity: 1;
-          transform: translateX(-50%) translateY(0px);
-        }
 
         /* ── Progress bar fill ── */
         .bar-fill { transition: width 0.8s ease-in-out; }
@@ -345,24 +329,14 @@ export default function SkipDataPage() {
             const eating = TOTAL_STUDENTS - skipping
             const percent = Math.round((skipping / TOTAL_STUDENTS) * 100)
             const isActive = skipData?.currentMeal === meal
-            const isHov = hoveredMeal === meal
-
-            // Top 3 fake skip reasons for the tooltip (since API doesn't return reasons)
-            const reasons = [
-              { label: "Going home", pct: 45 },
-              { label: "Not hungry", pct: 30 },
-              { label: "Outside plans", pct: 25 },
-            ]
 
             return (
               <div
                 key={meal}
                 className="meal-card"
-                onMouseEnter={() => setHoveredMeal(meal)}
-                onMouseLeave={() => setHoveredMeal(null)}
                 style={{
                   background: "#fff",
-                  border: `1.5px solid ${isActive ? "#059669" : isHov ? "#000" : "#E2E8F0"}`,
+                  border: `1.5px solid ${isActive ? "#059669" : "#E2E8F0"}`,
                   borderRadius: 20,
                   padding: "16px 18px",
                   boxShadow: isActive
@@ -370,49 +344,6 @@ export default function SkipDataPage() {
                     : "0 2px 10px rgba(0,0,0,0.05)",
                 }}
               >
-                {/* ── Glassmorphism tooltip ── */}
-                <div className="meal-tooltip">
-                  <div style={{
-                    background: "rgba(2,6,23,0.88)",
-                    backdropFilter: "blur(14px)",
-                    border: "1px solid rgba(16,185,129,0.35)",
-                    borderRadius: 14,
-                    padding: "14px 16px",
-                    boxShadow: "0 8px 32px rgba(0,0,0,0.28)",
-                    position: "relative",
-                  }}>
-                    <p style={{
-                      fontSize: 11, fontWeight: 800, color: "#6ee7b7",
-                      letterSpacing: "0.12em", textTransform: "uppercase", margin: "0 0 10px"
-                    }}>
-                      Top Skip Reasons
-                    </p>
-                    {reasons.map(r => (
-                      <div key={r.label} style={{ marginBottom: 7 }}>
-                        <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 3 }}>
-                          <span style={{ fontSize: 11, color: "#f8fafc", fontWeight: 600 }}>{r.label}</span>
-                          <span style={{ fontSize: 11, color: "#94a3b8", fontWeight: 700 }}>{r.pct}%</span>
-                        </div>
-                        <div style={{ height: 4, background: "rgba(255,255,255,0.1)", borderRadius: 2, overflow: "hidden" }}>
-                          <div style={{
-                            height: "100%", width: `${r.pct}%`, borderRadius: 2,
-                            background: "linear-gradient(90deg,#059669,#10b981)",
-                            transition: "width 0.6s ease-in-out",
-                          }} />
-                        </div>
-                      </div>
-                    ))}
-                    {/* Caret */}
-                    <div style={{
-                      position: "absolute", bottom: -6, left: "50%", transform: "translateX(-50%)",
-                      width: 0, height: 0,
-                      borderLeft: "7px solid transparent",
-                      borderRight: "7px solid transparent",
-                      borderTop: "7px solid rgba(2,6,23,0.88)",
-                    }} />
-                  </div>
-                </div>
-
                 {/* ── Card header row ── */}
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

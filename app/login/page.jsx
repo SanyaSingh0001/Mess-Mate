@@ -22,7 +22,7 @@ export default function LoginPage() {
     const result = await signIn("credentials", {
       email,
       password,
-      redirect: false 
+      redirect: false
     })
 
     if (result?.error) {
@@ -43,10 +43,10 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-white font-sans selection:bg-emerald-100 overflow-hidden">
-      
+
       {/* --- Visual Branding Side (Mint/Greenish Theme) --- */}
       <div className="hidden lg:flex lg:w-1/2 bg-[#F2FBF7] p-16 flex-col justify-between relative overflow-hidden">
-        
+
         {/* Animated Background Blobs */}
         <div className="absolute top-[-10%] right-[-10%] w-96 h-96 bg-emerald-100/50 rounded-full blur-3xl animate-pulse"></div>
         <div className="absolute bottom-[-10%] left-[-10%] w-[30rem] h-[30rem] bg-teal-50/60 rounded-full blur-3xl animate-bounce" style={{ animationDuration: '8s' }}></div>
@@ -89,7 +89,7 @@ export default function LoginPage() {
       {/* --- Login Form Side --- */}
       <div className="flex-1 flex items-center justify-center p-8 lg:p-24 bg-white z-20">
         <div className="w-full max-w-md animate-in fade-in zoom-in duration-500">
-          
+
           <div className="mb-12">
             <h1 className="text-4xl font-black text-gray-900 tracking-tight mb-3">Welcome back</h1>
             <p className="text-gray-400 font-medium">Sign in to manage your mess experience.</p>
@@ -137,7 +137,7 @@ export default function LoginPage() {
                   <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
                 ) : (
                   <>
-                    <span>Enter Dashboard</span>
+                    <span>Go to Dashboard</span>
                     <span className="group-hover:translate-x-1 transition-transform">→</span>
                   </>
                 )}

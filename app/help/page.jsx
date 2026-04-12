@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 
+
 const HelpPage = () => {
     const [activeTab, setActiveTab] = useState(0);
 
