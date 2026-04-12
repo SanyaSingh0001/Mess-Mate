@@ -231,24 +231,21 @@ export default function StudentLayout({ children }) {
 
             {/* Brand */}
             <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-              <div style={{
-                width:36, height:36, borderRadius:11,
-                background:"linear-gradient(135deg,#059669,#0d9488)",
-                display:"flex", alignItems:"center", justifyContent:"center",
-                boxShadow:"0 2px 10px rgba(5,150,105,0.35)",
-              }}>
-                {/* Plate + fork icon */}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8"/>
-                  <circle cx="11" cy="11" r="4"/>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-                </svg>
+              <div
+                style={{
+                  background:"#059669", padding:8, borderRadius:12,
+                  boxShadow:"0 4px 14px rgba(5,150,105,0.40)",
+                  fontSize:20, lineHeight:1, display:"flex", alignItems:"center",
+                  transition:"transform 0.3s ease", cursor:"default",
+                }}
+                onMouseEnter={e => e.currentTarget.style.transform="rotate(12deg)"}
+                onMouseLeave={e => e.currentTarget.style.transform="rotate(0deg)"}
+              >
+                🍱
               </div>
               <div>
-                <p style={{ fontWeight:800, color:"#111827", fontSize:15, margin:0, lineHeight:1.1 }}>MessMate</p>
-                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0,
-                  letterSpacing:"0.07em", textTransform:"uppercase" }}>Student Portal</p>
+                <p style={{ fontWeight:900, fontStyle:"italic", color:"#111827", fontSize:16, margin:0, lineHeight:1.1 }}>MessMate</p>
+                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0, letterSpacing:"0.07em", textTransform:"uppercase" }}>Student Portal</p>
               </div>
             </div>
 

@@ -129,7 +129,7 @@ export default function WardenMenuPage() {
                         onChange={(e) => setNewItem(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleAddItem()}
                         placeholder={`e.g. Paneer for ${selectedDay} ${selectedMeal}`}
-                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium bg-gray-50 border border-gray-100 focus:border-emerald-300 focus:bg-white transition-all"
+                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium text-black bg-gray-50 border border-gray-100 focus:border-emerald-300 focus:bg-white transition-all"
                     />
                     <button
                         onClick={handleAddItem}
@@ -146,7 +146,7 @@ export default function WardenMenuPage() {
                 <div className="flex gap-3 bg-white p-2 rounded-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] border border-gray-100">
                     <input value={newItem} onChange={(e) => setNewItem(e.target.value)}
                         placeholder="Add new item (e.g. Paneer)"
-                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium bg-gray-50 focus:bg-white transition-all" />
+                        className="flex-1 px-5 py-3 rounded-2xl outline-none text-sm font-medium text-black bg-gray-50 focus:bg-white transition-all" />
                     <button onClick={handleAddItem} disabled={loading}
                         className="bg-gray-900 text-white px-6 py-3 rounded-2xl font-bold text-sm hover:bg-emerald-600 transition-all disabled:opacity-50">
                         {loading ? "..." : "Add"}

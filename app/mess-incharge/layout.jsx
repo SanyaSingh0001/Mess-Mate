@@ -181,31 +181,22 @@ export default function MessInchargeLayout({ children }) {
             display: "flex", alignItems: "center", justifyContent: "space-between",
           }}>
             {/* Brand */}
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              {/* Chef hat icon in gradient pill */}
-              <div style={{
-                width: 36, height: 36, borderRadius: 11,
-                background: "linear-gradient(135deg, #059669, #0d9488)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                boxShadow: "0 2px 10px rgba(5,150,105,0.35)",
-              }}>
-                {/* Chef hat SVG */}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                  stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M6 13.87A4 4 0 017.41 6a5.11 5.11 0 019.18 2.92C19.92 9 22 11 22 13.5a3 3 0 01-3 2.5H5a3 3 0 01-3-2.5c0-1.83 1-3.45 2.5-4.25"/>
-                  <path d="M5 16.5V19a1 1 0 001 1h12a1 1 0 001-1v-2.5"/>
-                  <line x1="9" y1="20" x2="9" y2="16.5"/>
-                  <line x1="15" y1="20" x2="15" y2="16.5"/>
-                </svg>
+            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+              <div
+                style={{
+                  background:"#059669", padding:8, borderRadius:12,
+                  boxShadow:"0 4px 14px rgba(5,150,105,0.40)",
+                  fontSize:20, lineHeight:1, display:"flex", alignItems:"center",
+                  transition:"transform 0.3s ease", cursor:"default",
+                }}
+                onMouseEnter={e => e.currentTarget.style.transform="rotate(12deg)"}
+                onMouseLeave={e => e.currentTarget.style.transform="rotate(0deg)"}
+              >
+                🍱
               </div>
-
               <div>
-                <p style={{ fontWeight: 800, color: "#111827", fontSize: 15, margin: 0, lineHeight: 1.1 }}>
-                  MessMate
-                </p>
-                <p style={{ fontSize: 9, color: "#6b7280", fontWeight: 700, margin: 0, letterSpacing: "0.07em", textTransform: "uppercase" }}>
-                  Incharge Portal
-                </p>
+                <p style={{ fontWeight:900, fontStyle:"italic", color:"#111827", fontSize:16, margin:0, lineHeight:1.1 }}>MessMate</p>
+                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0, letterSpacing:"0.07em", textTransform:"uppercase" }}>Incharge Portal</p>
               </div>
             </div>
 

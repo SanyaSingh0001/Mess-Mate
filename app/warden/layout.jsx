@@ -186,26 +186,23 @@ export default function WardenLayout({ children }) {
         {/* ── Top navbar ── */}
         <nav className="top-navbar">
           <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              {/* Brand icon: styled shield/building */}
-              <div style={{
-                width: 34, height: 34, borderRadius: 10,
-                background: "linear-gradient(135deg, #10392E, #16a34a)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                boxShadow: "0 2px 8px rgba(16,57,46,0.30)",
-              }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-                  stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2L3 7v6c0 5.25 3.75 10.15 9 11.25C17.25 23.15 21 18.25 21 13V7l-9-5z"/>
-                </svg>
+            <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+              <div
+                className="group"
+                style={{
+                  background:"#059669", padding:8, borderRadius:12,
+                  boxShadow:"0 4px 14px rgba(5,150,105,0.40)",
+                  fontSize:20, lineHeight:1, display:"flex", alignItems:"center",
+                  transition:"transform 0.3s ease",
+                }}
+                onMouseEnter={e => e.currentTarget.style.transform="rotate(12deg)"}
+                onMouseLeave={e => e.currentTarget.style.transform="rotate(0deg)"}
+              >
+                🍱
               </div>
               <div>
-                <p style={{ fontWeight: 800, color: "#111827", fontSize: 15, margin: 0, lineHeight: 1.1 }}>
-                  MessMate
-                </p>
-                <p style={{ fontSize: 10, color: "#6b7280", fontWeight: 600, margin: 0, letterSpacing: "0.06em" }}>
-                  WARDEN PORTAL
-                </p>
+                <p style={{ fontWeight:900, fontStyle:"italic", color:"#111827", fontSize:16, margin:0, lineHeight:1.1 }}>MessMate</p>
+                <p style={{ fontSize:9, color:"#6b7280", fontWeight:700, margin:0, letterSpacing:"0.07em", textTransform:"uppercase" }}>Warden Portal</p>
               </div>
             </div>
 
