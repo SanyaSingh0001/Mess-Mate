@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { signOut } from "next-auth/react"
+import { SessionProvider } from "next-auth/react"
 
 const navItems = [
   { href: "/warden/dashboard",      label: "Home",    icon: "🏠" },
@@ -15,7 +16,8 @@ export default function WardenLayout({ children }) {
   const pathname = usePathname()
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <SessionProvider>
+      <div className="min-h-screen bg-gray-50">
       <nav className="bg-white border-b border-gray-200
                       sticky top-0 z-50 shadow-sm">
         <div className="max-w-4xl mx-auto px-4 py-3
@@ -63,6 +65,7 @@ export default function WardenLayout({ children }) {
       </nav>
 
       <div className="h-20" />
-    </div>
+      </div>
+    </SessionProvider>
   )
 }
