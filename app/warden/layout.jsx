@@ -1,9 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { signOut } from "next-auth/react"
-import { SessionProvider } from "next-auth/react"
+import { usePathname, useRouter } from "next/navigation"
+import AuthGuard, { logout } from "../components/AuthGuard"
 
 /* ─── Nav item definitions with real SVG icons ────────────────── */
 const navItems = [
@@ -99,9 +98,10 @@ const navItems = [
 
 export default function WardenLayout({ children }) {
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
-    <SessionProvider>
+    <AuthGuard requiredRole="warden">
       <style>{`
         /* ── Pop-up spring animation on nav items ── */
         .nav-item-link {
@@ -208,7 +208,7 @@ export default function WardenLayout({ children }) {
 
             <button
               className="logout-btn"
-              onClick={() => signOut({ callbackUrl: "/login" })}
+              onClick={() => logout(router)}
             >
               Logout
             </button>
@@ -273,6 +273,6 @@ export default function WardenLayout({ children }) {
 
         <div className="h-20" />
       </div>
-    </SessionProvider>
+    </AuthGuard>
   )
 }

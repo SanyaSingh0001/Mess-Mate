@@ -13,7 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <SessionProvider>
+        <SessionProvider refetchOnWindowFocus={true}>
           <Toaster position="top-center" />
           {children}
         </SessionProvider>

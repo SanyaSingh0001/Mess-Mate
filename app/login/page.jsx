@@ -1,13 +1,17 @@
 "use client"
 
 import { useState } from "react"
-import { signIn } from "next-auth/react"
-import { useRouter } from "next/navigation"
+import { signIn, getSession } from "next-auth/react"
 import Link from "next/link"
 import toast from "react-hot-toast"
 
+const ROLE_ROUTES = {
+  student: "/student/dashboard",
+  warden: "/warden/dashboard",
+  mess_incharge: "/mess-incharge/dashboard",
+}
+
 export default function LoginPage() {
-  const router = useRouter()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
@@ -22,7 +26,7 @@ export default function LoginPage() {
     const result = await signIn("credentials", {
       email,
       password,
-      redirect: false
+      redirect: false,
     })
 
     if (result?.error) {
@@ -31,13 +35,20 @@ export default function LoginPage() {
       return
     }
 
-    const res = await fetch("/api/auth/session")
-    const session = await res.json()
+    let session = null
+    for (let attempt = 0; attempt < 10; attempt++) {
+      session = await getSession()
+      if (session?.user?.role) break
+      await new Promise((resolve) => setTimeout(resolve, 150))
+    }
 
-    if (session?.user?.role === "student") router.push("/student/dashboard")
-    else if (session?.user?.role === "warden") router.push("/warden/dashboard")
-    else if (session?.user?.role === "mess_incharge") router.push("/mess-incharge/dashboard")
+    const destination = session?.user?.role ? ROLE_ROUTES[session.user.role] : null
+    if (destination) {
+      window.location.assign(destination)
+      return
+    }
 
+    toast.error("Could not sign you in. Please try again.")
     setLoading(false)
   }
 

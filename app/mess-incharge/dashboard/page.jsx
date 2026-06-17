@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 import { useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
 import Link from "next/link"
 
 /* ── Real SVG icons per card ───────────────────────────────────── */
@@ -53,19 +52,16 @@ function IconNGO() {
 
 export default function MessInchargeDashboard() {
   const { data: session, status } = useSession()
-  const router = useRouter()
   const [skipData,   setSkipData]   = useState(null)
   const [issueCount, setIssueCount] = useState(0)
   // Track which card is hovered (for tooltip)
   const [hoveredCard, setHoveredCard] = useState(null)
 
   useEffect(() => {
-    if (status === "unauthenticated") { router.push("/login"); return }
     if (status === "authenticated") {
-      if (session?.user?.role !== "mess_incharge") { router.push("/login"); return }
       fetchStats()
     }
-  }, [status, session])
+  }, [status])
 
   const fetchStats = async () => {
     try {

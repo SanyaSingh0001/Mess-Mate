@@ -5,9 +5,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { signOut } from "next-auth/react"
-import { SessionProvider } from "next-auth/react"
+import { usePathname, useRouter } from "next/navigation"
+import AuthGuard, { logout } from "../components/AuthGuard"
 
 /* ─── Nav items with SVG icons ───────────────────────────────────── */
 const navItems = [
@@ -165,9 +164,10 @@ const navItems = [
 
 export default function StudentLayout({ children }) {
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
-    <SessionProvider>
+    <AuthGuard requiredRole="student">
       <style>{`
         /* ── Spring pop-up on nav items ── */
         .st-nav-link {
@@ -251,7 +251,7 @@ export default function StudentLayout({ children }) {
               </div>
             </div>
 
-            <button className="st-logout" onClick={() => signOut({ callbackUrl: "/login" })}>
+            <button className="st-logout" onClick={() => logout(router)}>
               Logout
             </button>
           </div>
@@ -314,6 +314,6 @@ export default function StudentLayout({ children }) {
         {/* Bottom padding so content doesn't hide behind bottom nav */}
         <div className="h-20" />
       </div>
-    </SessionProvider>
+    </AuthGuard>
   )
 }

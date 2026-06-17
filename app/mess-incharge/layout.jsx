@@ -1,9 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { signOut } from "next-auth/react"
-import { SessionProvider } from "next-auth/react"
+import { usePathname, useRouter } from "next/navigation"
+import AuthGuard, { logout } from "../components/AuthGuard"
 
 /* ─── Nav SVG icons ─────────────────────────────────────────────── */
 const navItems = [
@@ -103,9 +102,10 @@ const accentMap = {
 
 export default function MessInchargeLayout({ children }) {
   const pathname = usePathname()
+  const router = useRouter()
 
   return (
-    <SessionProvider>
+    <AuthGuard requiredRole="mess_incharge">
       <style>{`
         /* ── Spring pop-up on nav items ── */
         .mi-nav-link {
@@ -200,7 +200,7 @@ export default function MessInchargeLayout({ children }) {
               </div>
             </div>
 
-            <button className="mi-logout" onClick={() => signOut({ callbackUrl: "/login", redirect: true })}>
+            <button className="mi-logout" onClick={() => logout(router)}>
               Logout
             </button>
           </div>
@@ -263,6 +263,6 @@ export default function MessInchargeLayout({ children }) {
 
         <div className="h-20" />
       </div>
-    </SessionProvider>
+    </AuthGuard>
   )
 }
